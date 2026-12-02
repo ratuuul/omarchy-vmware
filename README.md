@@ -33,23 +33,20 @@ QuickShell crashes repeatedly because VMware's `vmwgfx` DRM driver does not expo
 
 ## One-Click Fix
 
-Run this single command to apply every fix automatically:
-
-```bash
-bash -c 'echo "8956" | sudo -S pacman -S --needed --noconfirm awww hyprpaper; usermod -aG video,render $(whoami); echo "LIBGL_ALWAYS_SOFTWARE=1" | sudo tee -a /etc/environment; grep -q "^LIBGL_ALWAYS_SOFTWARE=1" ~/.bashrc || echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc; grep -q "^LIBGL_ALWAYS_SOFTWARE=1" ~/.profile || echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.profile; cat > ~/.config/hypr/monitors.lua <<EOF
-local omarchy_monitor_scale = 1
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
-local omarchy_gdk_scale = 1
-hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
-EOF
-mkdir -p /home/rt/.cache/awww; nohup awww-daemon & sleep 2; awww clear --outputs Virtual-1 "2e3440" >/dev/null 2>&1; nohup quickshell -n -p /usr/share/omarchy/shell & sleep 2'
-```
-
-Or download and run the script directly:
+Download and run the one-click bash script:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ratuuul/omarchy-vmware/main/fix-omarchy-vmware.sh | bash
 ```
+
+Or run it locally:
+
+```bash
+chmod +x fix-omarchy-vmware.sh
+./fix-omarchy-vmware.sh
+```
+
+The script will prompt for your sudo password once at the start (needed for installing packages, adding user groups, and writing `/etc/environment`).
 
 ## What the fix does
 

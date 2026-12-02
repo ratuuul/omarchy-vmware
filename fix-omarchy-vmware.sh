@@ -19,10 +19,14 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-# Check if running as root (needed for some operations)
+# Prompt for sudo upfront so all sudo commands later work without extra prompts
 if [ "$EUID" -ne 0 ]; then
     echo -e "${YELLOW}This script needs sudo for some operations.${NC}"
-    echo "You may be prompted for your password."
+    sudo -v || {
+        echo -e "${RED}Failed to authenticate with sudo. Please run again with valid credentials.${NC}"
+        exit 1
+    }
+    echo -e "${GREEN}Sudo authentication successful.${NC}"
     echo ""
 fi
 
